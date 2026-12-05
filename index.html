@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>理想 i6 vs 小米 YU7 · 3D 立体全景与全维度参数对比</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="brand-badge">3D EV LAB</span>
+        <span class="brand-title">LI <strong>i6</strong> <span class="vs-pill">VS</span> XIAOMI <strong>YU7</strong></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#stage-3d">3D 立体展厅</a>
+        <a href="#trim-compare">动态版本对比</a>
+        <a href="#spec-matrix">全维度参数表</a>
+        <a href="#verdict">选购建议</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Intro -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-kicker">2026 纯电中大型 SUV 巅峰对决</span>
+      <h1>理想 i6 <span class="dim">vs</span> 小米 YU7</h1>
+      <p class="hero-sub">
+        一个是以<strong>“家庭移动空间 + 5C 超充 + 星环美学”</strong>见长的纯电大五座旗舰；一个是以<strong>“低趴轿跑姿态 + 澎湃性能 + 835km 超长续航”</strong>破局的科技性能猛兽。拖动下方 3D 展台，360° 对比两车造型与全维度核心参数。
+      </p>
+    </div>
+  </section>
+
+  <!-- 3D Interactive Showroom -->
+  <section id="stage-3d" class="stage-section">
+    <div class="stage-wrapper">
+      <!-- 3D Canvas Container -->
+      <div class="canvas-container" id="canvasContainer">
+        <canvas id="carCanvas"></canvas>
+
+        <!-- Top-left Overlay HUD -->
+        <div class="hud-top-left">
+          <div class="mode-switcher" role="tablist">
+            <button class="mode-btn active" data-mode="both">双车同台对比</button>
+            <button class="mode-btn" data-mode="i6">仅看 理想 i6</button>
+            <button class="mode-btn" data-mode="yu7">仅看 小米 YU7</button>
+          </div>
+          <div class="hud-hint">鼠标左键拖拽旋转 · 滚轮缩放 · 右键平移</div>
+        </div>
+
+        <!-- Top-right Camera Presets & Visual Modes -->
+        <div class="hud-top-right">
+          <div class="cam-group">
+            <button class="hud-btn active" data-cam="iso">3/4 视角</button>
+            <button class="hud-btn" data-cam="side">侧面轮廓</button>
+            <button class="hud-btn" data-cam="front">正前脸</button>
+            <button class="hud-btn" data-cam="top">俯视尺寸</button>
+          </div>
+          <div class="fx-group">
+            <button id="toggleRotate" class="hud-btn active">自动旋转</button>
+            <button id="toggleLights" class="hud-btn active">车灯点亮</button>
+            <button id="toggleWireframe" class="hud-btn">线框透视</button>
+          </div>
+        </div>
+
+        <!-- Bottom Color & Dimension Overlay -->
+        <div class="hud-bottom">
+          <div class="color-panel">
+            <div class="color-group" id="i6ColorGroup">
+              <span class="color-label"><i class="dot-i6"></i> 理想 i6 车漆</span>
+              <div class="swatches" data-car="i6">
+                <button class="swatch active" data-color="#e8eaed" title="珍珠白" style="background:#e8eaed"></button>
+                <button class="swatch" data-color="#7c8288" title="小象灰" style="background:#7c8288"></button>
+                <button class="swatch" data-color="#22252a" title="暗夜黑" style="background:#22252a"></button>
+                <button class="swatch" data-color="#4e6273" title="星际蓝" style="background:#4e6273"></button>
+              </div>
+            </div>
+            <div class="color-group" id="yu7ColorGroup">
+              <span class="color-label"><i class="dot-yu7"></i> 小米 YU7 车漆</span>
+              <div class="swatches" data-car="yu7">
+                <button class="swatch active" data-color="#1f5c4b" title="宝石绿" style="background:#1f5c4b"></button>
+                <button class="swatch" data-color="#d95326" title="熔岩橙" style="background:#d95326"></button>
+                <button class="swatch" data-color="#5a6066" title="寒武岩灰" style="background:#5a6066"></button>
+                <button class="swatch" data-color="#e8eaed" title="珍珠白" style="background:#e8eaed"></button>
+              </div>
+            </div>
+          </div>
+          <div class="dimension-callout">
+            <span>i6: 4950 × 1935 × 1655 mm</span>
+            <span class="sep">|</span>
+            <span>YU7: 4999 × 1996 × 1600 mm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual Car Quick Intro Cards -->
+      <div class="car-intro-grid">
+        <article class="car-card i6-card">
+          <div class="car-card-head">
+            <div>
+              <span class="car-tag i6-tag">家庭纯电空间旗舰</span>
+              <h2>理想 i6</h2>
+            </div>
+            <div class="car-price">24.98 — 26.98 <span>万元</span></div>
+          </div>
+          <p class="car-desc">
+            延续理想纯电家族标志性的“高铁动车”低风阻（0.218 Cd）水滴轮廓与星环贯穿灯。标配 96kWh 连山 5C 超充电池，充电 10 分钟补能 500km；车内搭载 29 英寸 6K 一体屏、冷暖双开门冰箱与零重力座椅，为全家出行打造极致舒适区。
+          </p>
+          <div class="car-highlights">
+            <span>3000mm 轴距大五座</span>
+            <span>800V 5C 超充 (10min/500km)</span>
+            <span>马赫 M100 (1280 TOPS)</span>
+          </div>
+        </article>
+
+        <article class="car-card yu7-card">
+          <div class="car-card-head">
+            <div>
+              <span class="car-tag yu7-tag">科技运动轿跑 SUV</span>
+              <h2>小米 YU7</h2>
+            </div>
+            <div class="car-price">23.35 — 38.99 <span>万元</span></div>
+          </div>
+          <p class="car-desc">
+            近 5 米车长与近 2 米超宽车身，配合 1600mm 低趴溜背姿态，呈现极强法拉利 Purosangue 式运动张力。全系 800V 碳化硅平台与激光雷达，提供最高 835km CLTC 续航，GT 版零百加速更是杀入 2.92 秒俱乐部。
+          </p>
+          <div class="car-highlights">
+            <span>835km 最长 CLTC 续航</span>
+            <span>GT 版 2.92s 破百</span>
+            <span>全系激光雷达 + 澎湃 OS</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Trim Comparison + Charts -->
+  <section id="trim-compare" class="compare-section">
+    <div class="section-header">
+      <span class="section-kicker">INTERACTIVE COMPARISON</span>
+      <h2>选定具体版本 · 实时参数交锋</h2>
+      <p>切换下方两车的不同配置版本，实时对比价格、加速、续航、功率与综合雷达图。</p>
+    </div>
+
+    <!-- Trim Selectors -->
+    <div class="trim-selectors">
+      <div class="selector-box i6-box">
+        <label for="i6TrimSelect">理想 i6 配置版本</label>
+        <select id="i6TrimSelect"></select>
+      </div>
+      <div class="vs-circle">VS</div>
+      <div class="selector-box yu7-box">
+        <label for="yu7TrimSelect">小米 YU7 配置版本</label>
+        <select id="yu7TrimSelect"></select>
+      </div>
+    </div>
+
+    <!-- Visual Charts Grid -->
+    <div class="charts-grid">
+      <!-- Bar Comparisons -->
+      <div class="chart-card">
+        <h3>核心硬指标直观对比</h3>
+        <div id="barsContainer" class="bars-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Radar Chart -->
+      <div class="chart-card radar-card">
+        <h3>六维战力雷达图</h3>
+        <div class="radar-legend">
+          <span><i class="legend-dot i6-dot"></i> 理想 i6</span>
+          <span><i class="legend-dot yu7-dot"></i> 小米 YU7</span>
+        </div>
+        <div id="radarContainer" class="radar-container">
+          <!-- SVG Radar populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Parameter Comparison Matrix -->
+  <section id="spec-matrix" class="matrix-section">
+    <div class="section-header matrix-header">
+      <div>
+        <span class="section-kicker">FULL SPECIFICATION MATRIX</span>
+        <h2>全维度详细参数对比表</h2>
+      </div>
+      <div class="matrix-controls">
+        <label class="toggle-switch">
+          <input type="checkbox" id="diffOnlyToggle" />
+          <span class="slider"></span>
+          <span class="toggle-text">只看差异项</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs" id="categoryTabs">
+      <button class="cat-tab active" data-cat="all">全部参数</button>
+      <button class="cat-tab" data-cat="basic">价格与基本面</button>
+      <button class="cat-tab" data-cat="size">尺寸与空间</button>
+      <button class="cat-tab" data-cat="battery">电池与补能</button>
+      <button class="cat-tab" data-cat="power">动力与底盘</button>
+      <button class="cat-tab" data-cat="smart">座舱与智驾</button>
+    </div>
+
+    <!-- Sticky Table Header + Rows -->
+    <div class="spec-table-wrap">
+      <div class="spec-table-head">
+        <div class="col-param">对比参数项</div>
+        <div class="col-i6" id="tableHeadI6">理想 i6</div>
+        <div class="col-yu7" id="tableHeadYu7">小米 YU7</div>
+      </div>
+      <div id="specTableBody" class="spec-table-body">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Buying Verdict -->
+  <section id="verdict" class="verdict-section">
+    <div class="section-header">
+      <span class="section-kicker">BUYING GUIDE</span>
+      <h2>总结：这两台车该怎么选？</h2>
+    </div>
+    <div class="verdict-grid">
+      <div class="verdict-card">
+        <span class="verdict-badge i6-tag">选 理想 i6 如果你更看重：</span>
+        <ul>
+          <li><strong>家庭长途与全员舒适</strong>：车高多出 55mm、头部与二排腿部空间更从容，标配零重力座椅 + 皇后座 + 冷冻冰箱 + 21 寸后排屏。</li>
+          <li><strong>极致补能速度</strong>：5C 超充磷酸铁锂电池（10 分钟补能 500km）+ 理想庞大的高速超充网络，长途几乎无里程焦虑。</li>
+          <li><strong>高阶智驾算力冗余</strong>：1280 TOPS 自研马赫 M100 芯片配合马赫 VLA 模型，硬件规格一步到位。</li>
+        </ul>
+      </div>
+      <div class="verdict-card">
+        <span class="verdict-badge yu7-tag">选 小米 YU7 如果你更看重：</span>
+        <ul>
+          <li><strong>跑车级颜值与驾驶激情</strong>：近 2 米车宽 + 1600mm 低趴溜背，造型更具攻击性；GT 版 2.92 秒破百同级无敌。</li>
+          <li><strong>极致的单次纯电续航</strong>：后驱长续航版 CLTC 高达 835km，适合日常通勤与跨城不补能直达。</li>
+          <li><strong>更广的价格覆盖与生态</strong>：23.35 万起售门槛更低，Xiaomi HyperOS 与小米手机/家居生态无缝流转。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>3D EV LAB · 理想 i6 vs 小米 YU7 立体交互与参数对比档案（数据综合 2025/2026 款官方公开配置，具体以各地交付实车为准）</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
